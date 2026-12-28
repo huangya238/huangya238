@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#16483c">
+  <title>上岸研习社 · 离线练习册</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="practice.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar width">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#16483c"/>
+          <circle cx="20" cy="13" r="5" fill="#f6c673"/>
+          <path d="M7 17q9 0 13 6 4-6 13-6v10q-7 0-13 5-6-5-13-5Z" fill="#fff"/>
+          <path d="M20 23v10" stroke="#16483c" stroke-width="1.6"/>
+        </svg>
+        上岸研习社
+      </div>
+      <button id="import" class="outline">导入题库</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main class="width">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">离线练习册 <span>/</span> 单项选择</div>
+        <h1 id="title"></h1>
+      </div>
+      <div class="tabs">
+        <button id="practice">全部练习</button>
+        <button id="review">错题重练 <span id="count">0</span></button>
+      </div>
+    </div>
+    <p id="warning" role="alert" hidden></p>
+    <noscript>需要开启 JavaScript 才能答题。</noscript>
+    <div class="layout">
+      <article>
+        <section id="workspace">
+          <div class="row meta">
+            <span id="topic"></span>
+            <span id="position"></span>
+          </div>
+          <h2 id="question" tabindex="-1"></h2>
+          <div id="answers"></div>
+          <div id="feedback" aria-live="polite"></div>
+          <div class="row controls">
+            <button id="previous" class="outline">← 上一题</button>
+            <button id="next" class="primary">下一题 →</button>
+          </div>
+        </section>
+        <section id="result" hidden>
+          <div id="rate"></div>
+          <h2 id="message" tabindex="-1"></h2>
+          <p id="summary"></p>
+          <button id="retry" class="primary"></button>
+        </section>
+      </article>
+      <aside>
+        <div class="stats">
+          <div class="row">
+            本轮进度
+            <strong id="progress"></strong>
+          </div>
+          <div class="meter"><div id="fill"></div></div>
+          <div class="scores">
+            <span>答对 <b id="right"></b></span>
+            <span>答错 <b id="wrong"></b></span>
+            <span>未答 <b id="pending"></b></span>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="row">
+            <strong>答题卡</strong>
+            <button id="restart" class="link">重新开始</button>
+          </div>
+          <div id="numbers"></div>
+          <p>选中答案后立即显示解析。答错的题会自动收录，重练答对后移出。</p>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      <span id="storage" role="status"></span>
+      <button class="link" id="reset">恢复示例题库</button>
+    </footer>
+    <details>
+      <summary>如何使用自己的题库？</summary>
+      <p>准备 UTF-8 编码的 JSON 文件，最多 200 题、512 KB。答案用大写字母表示。导入成功后会替换当前题库和进度。</p>
+      <button class="outline" id="download">下载题库模板</button>
+    </details>
+  </main>
+</body>
+</html>

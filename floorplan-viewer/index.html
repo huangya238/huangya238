@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>六人用餐时的椅后净距 · 客餐厅方案比选</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geometry.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M9 25H3V3H25V25H15M3 12H15V3M25 17H19"/></svg>户型研究室</div>
+    <span class="edition">空间实验 &nbsp; / &nbsp; 01</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>餐椅拉开，还能留多少过道？</h1>
+        <p>同一间客餐厅，把沙发向电视柜移近 380 毫米，比较六人用餐时的通行空间。</p>
+      </div>
+      <div class="plans" role="group" aria-label="选择布置方案">
+        <button data-plan="A" aria-pressed="true">A　宽客厅</button>
+        <button data-plan="B" aria-pressed="false">B　宽过道</button>
+      </div>
+    </section>
+    <section class="workspace" aria-label="平面模拟">
+      <div class="drawing">
+        <div class="bar">
+          <strong>客餐厅平面图</strong>
+          <label><input type="checkbox" id="route" checked> 进出厨房动线</label>
+        </div>
+        <svg id="plan" viewBox="-750 -700 8770 6110" role="img" aria-labelledby="plan-title">
+          <title id="plan-title">左侧为餐厅，右侧为客厅。拖动橙色餐椅或操作滑块测算椅后净距。</title>
+          <defs>
+            <pattern id="oak" width="1560" height="460" patternUnits="userSpaceOnUse">
+              <path d="M0 0H1560M0 230H1560M0 460H1560M440 0V230M1230 230V460" fill="none" stroke="#dfd4c2" stroke-width="7"/>
+            </pattern>
+            <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+              <path d="M0 0L6 3L0 6Z" fill="#28665d"/>
+            </marker>
+            <g id="plant">
+              <circle r="210" fill="#b9906b"/>
+              <g fill="#7a9775" stroke="#637d60" stroke-width="7">
+                <ellipse rx="95" ry="182" cy="-130"/>
+                <ellipse rx="95" ry="182" cy="-130" transform="rotate(72)"/>
+                <ellipse rx="95" ry="182" cy="-130" transform="rotate(144)"/>
+                <ellipse rx="95" ry="182" cy="-130" transform="rotate(216)"/>
+                <ellipse rx="95" ry="182" cy="-130" transform="rotate(288)"/>
+              </g>
+              <circle r="100" fill="#98ad80"/>
+            </g>
+          </defs>
+          <g fill="none" stroke="#7d8781" stroke-width="11">
+            <path d="M0 -160V-430M0 -310H7600M7600 -160V-430M-140 0H-415M-300 0V4800M-140 4800H-415"/>
+          </g>
+          <g class="dim"><text x="3800" y="-310">7 600</text><text transform="translate(-300 2400) rotate(-90)">4 800</text></g>
+          <rect width="7600" height="4800" fill="#f3eadc"/>
+          <rect width="7600" height="4800" fill="url(#oak)"/>
+          <path fill="none" stroke="#3a4e48" stroke-width="130" stroke-linecap="square" d="M440 0H0V4800H1880M3220 4800H7600V0H6500M4350 0H1730"/>
+          <path stroke="#7da69e" stroke-width="20" fill="none" d="M4350 -26H6500M4350 26H6500M5425 -50V50"/>
+          <g class="dim label"><text x="1080" y="-285">厨房</text><text x="2550" y="5120">门厅</text></g>
+          <g transform="translate(7810 650)" fill="#324c44"><text y="-370">N</text><path d="M0 -220L100 80L0 22L-100 80Z"/></g>
+          <g fill="#bc956c" stroke="#9c784f" stroke-width="12">
+            <rect x="5" y="1050" width="385" height="2700" rx="24"/>
+            <path d="M6 1725H388M6 2400H388M6 3075H388"/>
+            <rect x="7220" y="1150" width="370" height="2500" rx="24"/>
+          </g>
+          <rect x="7350" y="1675" width="75" height="1450" rx="22" fill="#34443f"/>
+          <use href="#plant" x="655" y="4180"/>
+          <use href="#plant" x="6980" y="555"/>
+          <g id="dining"></g>
+          <g id="living"></g>
+          <rect id="passage" y="1350" height="2100" fill="#408e7a" opacity=".2"/>
+          <path id="path" stroke="#28665d" stroke-width="26" stroke-dasharray="75 66" stroke-linecap="round" marker-end="url(#tip)" fill="none"/>
+          <g id="moving"><title>左右拖动餐椅</title></g>
+          <g id="ruler" pointer-events="none">
+            <path id="ticks" stroke="#174f45" stroke-width="20" fill="none"/>
+            <g id="chip"><rect x="-328" y="-155" width="656" height="310" rx="70" fill="#174f45"/><text id="distance" y="7"></text></g>
+          </g>
+        </svg>
+        <div class="legend"><span><i></i>可拖动的餐椅</span><span><i></i>椅后净距</span><span>单位 mm</span></div>
+      </div>
+      <aside>
+        <div class="bar"><strong>椅背到沙发背</strong><button id="reset" type="button">重置</button></div>
+        <div class="metric"><output id="clear" aria-live="polite"></output> mm</div>
+        <div class="control">
+          <div class="bar"><label for="slider">餐椅向后拉</label><output id="pull" for="slider"></output></div>
+          <input type="range" id="slider" min="0" max="600" step="10" value="300">
+          <div class="bar edges"><span>收起</span><span>拉出 600 mm</span></div>
+        </div>
+        <table>
+          <caption>相同拉出距离下的对比</caption>
+          <thead><tr><th>方案</th><th>椅后净距</th><th>客厅间距</th></tr></thead>
+          <tbody>
+            <tr id="rowA"><th scope="row">A</th><td></td><td></td></tr>
+            <tr id="rowB"><th scope="row">B</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="note">客厅间距从沙发前沿量到电视柜前沿，包含茶几占用的空间。虚线仅示意行走方向。</p>
+      </aside>
+    </section>
+    <footer><span>虚构户型 · 仅供方案比较</span><span>净距按家具外廓估算，未计入人体、饰面和施工偏差。</span></footer>
+  </main>
+</body>
+</html>

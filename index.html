@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Huangya · 作品集</title>
+  <style>
+    :root{color:#183f36;background:#f7f6f0;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+    *{box-sizing:border-box}body{max-width:1190px;padding:0 4vw;margin:auto}a{color:inherit;text-underline-offset:4px}
+    header,footer,.info,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    header,footer{padding:22px 0;font-size:14px}
+    header{border-bottom:1px solid #cfd8ce}header b{font-size:22px;letter-spacing:-.8px}
+    h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,48px);line-height:1.35;letter-spacing:-.04em}
+    h2{font-size:clamp(21px,2.5vw,29px);line-height:1.4}p{color:#4b6359;margin-top:8px}
+    .kicker{font-size:12px;letter-spacing:2px;font-weight:650;color:#8b5129;display:block;margin-bottom:9px}
+    .hero{padding:40px 0 16px}.hero p{font-size:17px}
+    img{display:block;width:100%;height:auto}
+    .info{padding:20px 0 25px;align-items:flex-start}.info a{flex:none}
+    .go{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;background:#184a3e;color:white;font-size:15px;font-weight:650}
+    .go:hover{background:#236151}a:focus-visible{outline:3px solid #c86c32;outline-offset:4px}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    article{background:white;border:1px solid #dce1d6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .desc{padding:24px 26px 12px}article p{font-size:15px}.actions{padding:16px 26px 24px;margin-top:auto;font-size:14px;flex-wrap:wrap}
+    .visual{height:226px;display:flex;align-items:center;justify-content:center;background:#e6ebe3;padding:18px}
+    .visual img{width:100%;height:100%;object-fit:contain}.quiz{background:#f0e7d8}
+    .sample{background:#fff;padding:16px 20px;border-radius:11px;width:min(100%,330px);box-shadow:0 5px 18px #48371012}
+    .sample small{color:#527362}.sample b{display:block;margin:5px 0 10px}
+    .sample span{display:block;background:#eef2ed;padding:4px 10px;margin-top:5px;border-radius:5px;font-size:14px}
+    .sample .good{color:#146247;background:#e0f4e5}.sample .bad{color:#964432;background:#faece4}
+    footer{color:#597067;font-size:13px;margin:16px 0}
+    @media(max-width:720px){
+      body{padding:0 16px}.pair{grid-template-columns:1fr}.hero{padding:26px 0 15px}.hero p{font-size:15px}
+      header{padding:14px 0}.info,footer{flex-direction:column;align-items:flex-start}
+      .info{padding-top:14px}.desc,.actions{padding-left:18px;padding-right:18px}
+      .visual{height:210px}.actions{gap:10px}.go{padding:11px 17px}footer{gap:4px}
+    }
+  </style>
+</head>
+<body>
+  <header><b>Huangya</b><span>室内设计与应用开发</span></header>
+  <main>
+    <div class="hero">
+      <span class="kicker">01　/　空间设计</span>
+      <h1>六个人吃饭，椅子后面还能过人吗？</h1>
+      <p>把同一张沙发往电视柜方向移 38 厘米，看看客厅和过道各自变了多少。</p>
+    </div>
+    <a href="floorplan-viewer/index.html"><img width="1200" height="400" src="assets/clearance.svg" alt="打开客餐厅互动平面图。餐椅拉出 300 毫米时，两套方案的椅后净距分别为 700 和 1080 毫米。"></a>
+    <section class="info">
+      <div><h2>客餐厅方案比选</h2><p>拖动餐椅，切换两种布置。虚构户型采用同一比例，适合对照家具间距和厨房动线。</p></div>
+      <a class="go" href="floorplan-viewer/index.html">试一试两套布局　→</a>
+    </section>
+    <div class="pair">
+      <article>
+        <div class="visual"><img src="sketchup-wardrobe-generator/preview.svg" alt="四门衣柜立面图与圆弧端柜的俯视轮廓"></div>
+        <div class="desc">
+          <span class="kicker">02　/　参数化建模</span><h2>圆弧衣柜生成器</h2>
+          <p>用 Python 调整柜宽、柜高、进深、圆角和门扇数，输出图纸与建模数据。附 SketchUp 导入脚本，尚未在桌面版实测。</p>
+        </div>
+        <div class="actions"><a class="go" href="sketchup-wardrobe-generator/preview.svg">查看图纸　→</a><a href="sketchup-wardrobe-generator/README.md">生成与导入说明</a></div>
+      </article>
+      <article>
+        <div class="visual quiz">
+          <div class="sample">
+            <small>数量关系　/　折扣计算</small>
+            <b>240 元打八折，再减 20 元。</b>
+            <span class="bad">192 元　　还要减去优惠券</span>
+            <span class="good">172 元　　计算正确　✓</span>
+          </div>
+        </div>
+        <div class="desc">
+          <span class="kicker">03　/　离线学习</span><h2>上岸研习社</h2>
+          <p>从 12 道自编题开始，答完就能看解析。可以导入自己的题库，进度与错题保存在当前浏览器。</p>
+        </div>
+        <div class="actions"><a class="go" href="exam-coach/index.html">开始练习　→</a><a href="exam-coach/README.md">题库格式说明</a></div>
+      </article>
+    </div>
+  </main>
+  <footer><span>示例使用模拟尺寸和自编题目，可离线打开。</span><a href="https://github.com/huangya238">GitHub　↗</a></footer>
+</body>
+</html>

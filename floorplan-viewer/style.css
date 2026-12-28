@@ -1,0 +1,88 @@
+:root {
+  --ink:#213c36; --green:#18584b; --muted:#62716a; --line:#d8ddd4;
+  font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f6f5ef; font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {max-width:1380px;margin:auto;padding:0 4vw}
+button,input {font:inherit;color:inherit;accent-color:var(--green);cursor:pointer;touch-action:manipulation}
+button {background:none;border:0;border-radius:7px}
+button:focus-visible,input:focus-visible {outline:3px solid #df9255;outline-offset:3px}
+header,.intro,.bar,.legend,.brand,footer {display:flex;align-items:center;justify-content:space-between;gap:12px}
+header {padding:22px 0;border-bottom:1px solid var(--line)}
+.brand {font-size:18px;font-weight:750;letter-spacing:.06em;color:var(--green)}
+.edition,.legend,footer,.note,.edges {font-size:13px;color:var(--muted)}
+.edition {letter-spacing:.11em}
+.intro {margin:30px 0 24px;align-items:flex-end}
+h1 {margin:0 0 8px;font-size:clamp(25px,2.6vw,38px);letter-spacing:-.04em;line-height:1.35}
+p {margin:0;color:var(--muted);font-size:15px}
+.plans {display:flex;flex-shrink:0;gap:4px;background:#e6e9e1;padding:4px;border-radius:10px}
+.plans button {font-size:15px;font-weight:600;padding:10px 19px}
+.plans [aria-pressed=true] {color:#fff;background:var(--green);box-shadow:0 1px 4px #122c231c}
+.plans [aria-pressed=false]:hover {background:#f9faf5}
+.workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(306px,30%);background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #23342705}
+.drawing {padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.bar {font-size:15px}
+.drawing label {display:flex;align-items:center;font-size:14px;gap:6px;cursor:pointer}
+#route {width:17px;height:17px}
+#plan {display:block;width:100%;max-height:58vh;margin:8px auto;user-select:none}
+#plan text {font:600 180px system-ui,"Microsoft YaHei",sans-serif;fill:#435b54;text-anchor:middle;dominant-baseline:central}
+#plan .dim text {paint-order:stroke;stroke:white;stroke-width:80px}
+#plan #distance {font-size:207px;fill:white;font-weight:700}
+#moving {cursor:ew-resize;touch-action:none}
+#moving:hover {filter:brightness(1.04)}
+.legend {justify-content:flex-start;gap:20px}
+.legend span {display:flex;align-items:center;gap:6px}
+i {display:inline-block;width:12px;height:12px;border-radius:3px;background:#e39961}
+.legend span:nth-child(2) i {background:#7fb6a7}
+.legend span:last-child {margin-left:auto}
+aside {border-left:1px solid var(--line);background:#fbfcf8;padding:25px clamp(20px,2.2vw,32px);display:flex;flex-direction:column;justify-content:center}
+#reset {font-size:14px;color:var(--green);padding:5px 8px;background:#e7eee7}
+.metric {color:var(--green);padding:6px 0 20px;border-bottom:1px solid var(--line);font-weight:500}
+#clear {font-size:clamp(52px,5vw,76px);font-weight:640;line-height:1.24;letter-spacing:-.04em;margin-right:4px}
+.control {margin:22px 0 26px}
+#pull {font-weight:700;color:var(--green)}
+#slider {display:block;width:100%;height:32px;margin:6px 0 0}
+table {border-spacing:0;width:100%;font-size:15px;text-align:right}
+caption {text-align:left;font-weight:600;margin-bottom:5px}
+th,td {padding:7px 9px}
+th:first-child {text-align:left}
+thead th {font-size:13px;font-weight:450;color:var(--muted)}
+.active {background:#e0ede5;color:var(--green);font-weight:650}
+.active th {border-radius:6px 0 0 6px}
+.active td:last-child {border-radius:0 6px 6px 0}
+.note {margin-top:16px;line-height:1.7}
+footer {padding:19px 0 28px}
+@media(max-width:950px){
+  body {max-width:760px}
+  .intro,footer {flex-direction:column;align-items:flex-start}
+  .plans {width:100%}
+  .plans button {flex:1}
+  .workspace {display:block}
+  aside {border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;gap:8px 20px}
+  .control {grid-area:1/2/3/3;align-self:center;margin:0}
+  .metric {border:0;padding:0}
+  table,.note {grid-column:1/-1}
+  table {margin-top:8px}
+  .note {margin:0}
+  footer {gap:5px}
+}
+@media(max-width:570px){
+  body {padding:0 12px}
+  header {padding:14px 2px}
+  .brand {font-size:16px;gap:8px}
+  .intro {margin:18px 0 12px}
+  h1 {font-size:clamp(21px,6vw,25px)}
+  p {font-size:14px}
+  .drawing {padding:13px 10px}
+  #plan {max-height:none}
+  #plan .dim text {font-size:223px}
+  .legend {gap:11px;font-size:12px}
+  aside {padding:15px;display:flex;gap:0}
+  .metric {display:flex;align-items:baseline;gap:4px}
+  #clear {font-size:44px}
+  .control {margin:10px 0 8px;width:100%}
+  #slider {height:38px;margin:0}
+  .note {margin-top:8px}
+  footer {font-size:12px}
+}
