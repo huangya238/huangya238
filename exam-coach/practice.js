@@ -93,7 +93,25 @@ const Practice = (() => {
     s.mode = 'review';
   }
 
-  return {example, fresh, restore, answer, stats, next, review, round};
+  // 用当前轮的答题记录生成复盘，不受错题本之后增减影响。
+  function misses(s) {
+    const r = s[s.mode];
+    return r.ids.flatMap((id, index) => {
+      const q = s.bank.questions[id];
+      const chosen = 'ABCDEF'[r.answers[id]];
+      return chosen && chosen !== q.answer ? [{index, topic:q.topic, chosen, answer:q.answer}] : [];
+    });
+  }
+
+  function shortcut(key, count) {
+    if (key === 'ArrowLeft') return 'previous';
+    if (key === 'ArrowRight') return 'next';
+    if (!/^[a-f1-6]$/i.test(key)) return null;
+    const index = Number(key) ? Number(key) - 1 : 'ABCDEF'.indexOf(key.toUpperCase());
+    return index < count ? index : null;
+  }
+
+  return {example, fresh, restore, answer, stats, next, review, round, misses, shortcut};
 })();
 
 if (typeof module !== 'undefined') module.exports = Practice;

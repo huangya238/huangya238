@@ -1,6 +1,10 @@
 # 上岸研习社 · 离线练习册
 
-下载仓库并解压，双击 **index.html** 即可练习。全程使用浏览器本地功能，无需账号、后端或安装依赖。
+[![打开上岸研习社练习册](../assets/exam-coach.svg)](https://huangya238.github.io/huangya238/exam-coach/index.html)
+
+**[在线练习 ↗](https://huangya238.github.io/huangya238/exam-coach/index.html)**　·　[答题与复盘逻辑](practice.js)　·　[自动测试](practice.test.js)
+
+下载并解压仓库，双击本目录的 **index.html** 即可离线练习。无需账号或后端。电脑上可以按 A–F 或 1–6 作答，用左右方向键切换题目。手机上点击题号，直接跳到答题卡。交卷后可点开本轮错题，回看自己选了什么、正确选项与解析。
 
 ## 用第一题体验错题重练
 
@@ -12,7 +16,7 @@
 
 ## 更换题库
 
-展开页面底部的「如何使用自己的题库？」下载完整模板，或将以下示例另存为 UTF-8 编码的 JSON 文件后导入。
+点击页面底部的「题库说明与模板」，下载完整模板，或将以下示例另存为 UTF-8 编码的 JSON 文件后导入。
 
 ```json
 {
@@ -41,4 +45,4 @@
 
 `practice.js` 管理题库校验、答题与错题状态，`app.js` 处理界面、文件读写和本机存储。页面使用原生 HTML、CSS 与 JavaScript。
 
-使用 Node.js 18 或更高版本，在项目根目录运行 `node --test practice.test.js`。测试覆盖答案核对、重复提交、进度恢复、错题移除、跳题与异常数据。
+使用 Node.js 18 或更高版本，在项目根目录运行 `node --test practice.test.js`。测试覆盖答案核对、重复提交、进度恢复、错题移除、跳题与异常数据、键盘操作和错题复盘。

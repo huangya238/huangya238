@@ -1,12 +1,20 @@
-# 圆弧衣柜生成器
+# 圆弧衣柜生成器 · Radius Wardrobe
 
-改动柜宽、柜高、进深、转角半径和门扇数，就能同时看到正立面与平面轮廓。Python 生成预览图和几何数据，SketchUp Ruby 脚本负责把各个部件建成独立群组。
+[![点击调整衣柜尺寸](../assets/wardrobe-lab.svg)](https://huangya238.github.io/huangya238/sketchup-wardrobe-generator/index.html)
 
-![四门衣柜示例，左侧圆弧端柜带双层开放格，下方为俯视轮廓](preview.svg)
+**[在线调尺寸 ↗](https://huangya238.github.io/huangya238/sketchup-wardrobe-generator/index.html)**　·　[默认图纸](preview.svg)　·　[SketchUp 导入脚本](import_wardrobe.rb)
 
-想先看模型，可以直接用本目录的 [wardrobe.json](wardrobe.json) 试导入。它对应上图的默认尺寸，共 19 个部件。调整尺寸时再使用 Python 生成新文件。
+## 先试三种尺寸
 
-## 试做两套方案
+选择 2.1 米三门、2.4 米四门或 3.2 米五门。拖动滑块或输入毫米数，调整柜宽、柜高、进深、圆弧半径和门扇数。立体图能调整观察角度，正立面标出柜宽、柜高、端柜宽和每扇占宽，俯视图标出外圆弧半径。封面是设计示意，几何尺寸以图纸为准。
+
+- 选好视角，点「下载当前视图」保存 SVG。图纸可放大查看。
+- 点「导出建模数据」保存 JSON，再按下方步骤导入 SketchUp。无需 Python，也可解压整个仓库后直接打开本目录的 `index.html` 离线操作。
+- 若门扇占宽超出范围，页面保留上一次有效预览，暂停导出并提示修改。端柜与门板的具体计算见参数表下方。
+
+[wardrobe.json](wardrobe.json) 是默认尺寸的示例，包含 19 个部件。
+
+## 用 Python 批量生成
 
 使用 Python 3.9 或更高版本，仅依赖标准库。在项目目录中执行以下命令。
 
@@ -45,6 +53,7 @@ python wardrobe.py --width 2100 --height 2250 --depth 550 --radius 180 --doors 3
 
 ```bash
 python -m unittest -v
+node --test geometry.test.js drawing.test.js
 ```
 
-测试覆盖三套尺寸、零件轮廓方向、模型边界、门缝、非法参数和 SVG 解析。Ruby 导入器尚未在 SketchUp 桌面版实测。
+浏览器端与 Python 使用同样的毫米坐标和部件结构，JavaScript 测试使用 Node.js 20 或以上版本运行。测试覆盖三套尺寸、零件轮廓方向、模型边界、门缝、非法参数和 SVG 解析。Ruby 导入器尚未在 SketchUp 桌面版实测。

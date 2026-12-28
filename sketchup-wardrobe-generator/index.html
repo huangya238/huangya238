@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <title>圆弧衣柜生成器 · Huangya</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="geometry.js" defer></script>
+  <script src="drawing.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html">
+      <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 32V15A12 12 0 0 1 15 3H33V32H3ZM15 3V32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M22 14V22" stroke="#bf612c" stroke-width="2.5" stroke-linecap="round"/></svg>
+      Huangya
+    </a>
+    <nav><a href="../index.html">作品集</a><a class="git" href="https://github.com/huangya238/huangya238"><span>★</span> Star on GitHub</a></nav>
+  </header>
+  <main>
+    <section class="heading">
+      <div><h1>圆弧衣柜生成器</h1><p>调整柜体尺寸，在立体图、正立面和俯视图之间切换。</p></div>
+      <div class="seg" role="group" aria-label="示例尺寸">
+        <button data-set="compact">三门 · 2.1 m</button>
+        <button data-set="standard" aria-pressed="true">四门 · 2.4 m</button>
+        <button data-set="wide">五门 · 3.2 m</button>
+      </div>
+    </section>
+    <div class="studio">
+      <section class="preview" aria-label="衣柜实时预览">
+        <div class="row top">
+          <div class="seg" role="group" aria-label="绘图视角">
+            <button data-view="iso" aria-pressed="true">立体图</button>
+            <button data-view="front">正立面</button>
+            <button data-view="plan">俯视图</button>
+          </div>
+          <span class="unit">单位 mm</span>
+        </div>
+        <div id="scene"><noscript>请启用 JavaScript 查看模型，或<a href="preview.svg">查看默认图纸</a>。</noscript></div>
+        <div id="rotate" class="rotate">
+          <label for="angle">观察角度</label><input type="range" min="0" max="78" value="26" id="angle"><output for="angle" id="degree">26°</output>
+        </div>
+        <div id="meta" aria-live="polite" class="numbers">
+          <div>端柜宽度<strong id="end">420</strong></div>
+          <div>单扇门板净宽<strong id="doorWidth">491</strong></div>
+          <div>部件总数<strong id="parts">19</strong></div>
+        </div>
+      </section>
+      <aside aria-label="衣柜参数">
+        <div class="row"><h2>柜体参数</h2><button id="reset">恢复默认</button></div>
+        <div id="params"></div>
+        <div class="row door"><label for="doors">平开门数量</label>
+          <div class="count">
+            <button id="minus" aria-label="减少一扇门">−</button>
+            <output id="doors">4</output>
+            <button id="plus" aria-label="增加一扇门">+</button>
+          </div>
+        </div>
+        <div id="notice" role="alert" hidden></div>
+        <div class="exports">
+          <button id="saveSvg">下载当前视图 · SVG</button>
+          <button id="saveModel">导出建模数据 · JSON</button>
+        </div>
+        <p class="hint">门板两侧各留 2 mm 缝隙。导出的 JSON 可交给配套 Ruby 脚本导入 SketchUp。</p>
+      </aside>
+    </div>
+    <details>
+      <summary>如何把这套尺寸导入 SketchUp？</summary>
+      <p>下载 JSON 和<a href="https://github.com/huangya238/huangya238/blob/main/sketchup-wardrobe-generator/import_wardrobe.rb">配套导入脚本</a>，在空白模型中按照<a href="https://github.com/huangya238/huangya238/tree/main/sketchup-wardrobe-generator#readme">使用说明</a>加载 Ruby 脚本。选择「扩展程序 → 导入圆弧衣柜…」，再选择自己的 JSON 文件。该脚本尚未在 SketchUp 桌面端实测。</p>
+      <p>立体图使用几何投影，封面仅示意材质。柜体内部已简化，未校验开门碰撞、五金安装或施工拆单尺寸。</p>
+    </details>
+  </main>
+</body>
+</html>

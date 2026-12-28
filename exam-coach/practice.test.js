@@ -51,3 +51,28 @@ test('拒绝选项越界、重复选项、空题库和失效进度', () => {
   s.practice.index = -1;
   assert.throws(() => restore(JSON.stringify(s)));
 });
+
+test('大小写快捷键、数字与方向键遵循题目选项范围', () => {
+  const {shortcut} = require('./practice.js');
+  assert.equal(shortcut('b', 4), 1);
+  assert.equal(shortcut('F', 6), 5);
+  assert.equal(shortcut('4', 4), 3);
+  assert.equal(shortcut('3', 2), null);
+  assert.equal(shortcut('ArrowRight', 2), 'next');
+  assert.equal(shortcut('ArrowLeft', 2), 'previous');
+  assert.equal(shortcut('Enter', 4), null);
+});
+
+test('旧存档的复盘保留首轮选择，重练后可逐题回看解析', () => {
+  const {misses} = require('./practice.js');
+  const raw = JSON.stringify({bank:example, mode:'practice', mistakes:[2],
+    practice:{ids:example.questions.map((_,i) => i), index:2, answers:{2:3}, finished:false}, review:null});
+  const s = restore(raw);
+  const expected = [{index:2, topic:'工程效率', chosen:'D', answer:'B'}];
+  assert.deepEqual(misses(s), expected);
+  review(s);
+  answer(s, 1);
+  assert.deepEqual(misses(s), []);
+  s.mode = 'practice';
+  assert.deepEqual(misses(s), expected);
+});
