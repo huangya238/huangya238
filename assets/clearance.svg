@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Dining clearance in two layouts</title>
+  <desc id="desc">With the chairs out by 300 mm, shifting the sofa by 380 mm increases the passage from 700 to 1080 mm.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#30574e" stroke-width="1"/></pattern>
+    <g id="setting">
+      <rect x="-14" y="-11" width="23" height="22" rx="5" fill="#eee3cc" stroke="#bda887"/>
+      <rect x="-13" y="-9" width="3" height="18" rx="1.5" fill="#b5a584"/>
+      <rect x="69" y="-11" width="23" height="22" rx="5" fill="#f3a365" stroke="#bf683a"/>
+      <rect x="87" y="-9" width="4" height="18" rx="2" fill="#aa502d"/>
+      <g fill="#fff6e6" stroke="#c6a378"><circle cx="20" r="7"/><circle cx="43" r="7"/></g>
+      <g fill="#efe0c7"><circle cx="20" r="4.5"/><circle cx="43" r="4.5"/></g>
+    </g>
+    <g id="sofa" stroke="#568076" stroke-width="1">
+      <rect width="46" height="127" rx="7" fill="#92b5a6"/>
+      <rect x="6" y="9" width="39" height="36" rx="4" fill="#c4d9c7"/>
+      <rect x="6" y="45" width="39" height="37" rx="4" fill="#c4d9c7"/>
+      <rect x="6" y="82" width="39" height="36" rx="4" fill="#c4d9c7"/>
+      <rect x="2" y="9" width="10" height="109" rx="4" fill="#a1bead"/>
+      <rect x="11" y="14" width="16" height="16" rx="3" transform="rotate(15 19 22)" fill="#fff6e4"/>
+      <rect x="11" y="95" width="16" height="16" rx="3" transform="rotate(-15 19 103)" fill="#fff6e4"/>
+      <circle cx="85.5" cy="63.5" r="19" fill="#dcb989" stroke="#bd8d5f"/>
+      <rect x="79" y="55" width="8" height="12" transform="rotate(16 83 61)" fill="#fff9ec" stroke="none"/>
+    </g>
+    <g id="room">
+      <rect width="380" height="240" fill="#f5efe3"/>
+      <path d="M22 0H0V240H94 M161 240H380V0H325M217 0H86" fill="none" stroke="#92ab9c" stroke-width="5" stroke-linecap="square"/>
+      <path d="M217 -2H325 M217 2H325 M271 -3V3" fill="none" stroke="#92ab9c"/>
+      <rect x="3" y="52.5" width="16.5" height="135" fill="#be9566"/>
+      <rect x="361" y="57.5" width="16" height="125" fill="#be9566"/>
+      <rect x="367" y="84" width="4" height="72" fill="#263e38"/>
+      <rect x="96" y="67.5" width="45" height="105" rx="5" fill="#dcba8b" stroke="#ae865d"/>
+      <use xlink:href="#setting" x="87" y="85"/>
+      <use xlink:href="#setting" x="87" y="120"/>
+      <use xlink:href="#setting" x="87" y="155"/>
+      <g fill="#6c9071" stroke="#547460"><circle cx="33" cy="210" r="13"/><circle cx="349" cy="27" r="13"/></g>
+      <g fill="#a1ba81"><circle cx="29" cy="207" r="7"/><circle cx="345" cy="24" r="7"/></g>
+    </g>
+  </defs>
+  <rect width="1200" height="400" rx="14" fill="#153d36"/>
+  <rect width="1200" height="400" rx="14" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f8f3e9">
+    <g transform="translate(35 0)">
+      <path d="M0 82V48H34V82H23M0 62H18V48M34 70H26" fill="none" stroke="#ffc58a" stroke-width="3.5"/>
+      <text x="0" y="144" font-size="40" font-weight="700">Dining</text>
+      <text x="0" y="188" font-size="40" font-weight="700">clearance</text>
+      <path d="M0 223H220" stroke="#77968b"/>
+      <text x="0" y="267" font-size="21" fill="#c5dcd0">Chairs out 300 mm</text>
+      <text x="0" y="303" font-size="21" fill="#c5dcd0">Sofa shift 380 mm</text>
+      <text x="0" y="364" font-size="15" letter-spacing="2" fill="#ffc58a">HUANGYA  /  01</text>
+    </g>
+    <g transform="translate(321 78)">
+      <text y="-26" font-size="20" letter-spacing="2">A　/　LIVING ROOM</text>
+      <use xlink:href="#room"/>
+      <rect x="179" y="67.5" width="35" height="105" fill="#a1d0bc"/>
+      <use xlink:href="#sofa" x="214" y="56.5"/>
+      <path d="M179 68V42M214 68V42M179 49H214" fill="none" stroke="#16483c" stroke-width="2"/>
+      <text x="196.5" y="36" font-weight="700" fill="#16483c" font-size="19" text-anchor="middle">700</text>
+      <text x="190" y="289" text-anchor="middle" font-size="32" font-weight="700">700 mm</text>
+    </g>
+    <g transform="translate(774 78)">
+      <text y="-26" font-size="20" letter-spacing="2">B　/　WALKWAY</text>
+      <use xlink:href="#room"/>
+      <rect x="179" y="67.5" width="54" height="105" fill="#a1d0bc"/>
+      <use xlink:href="#sofa" x="233" y="56.5"/>
+      <path d="M179 68V42M233 68V42M179 49H233" fill="none" stroke="#16483c" stroke-width="2"/>
+      <text x="206" y="36" font-weight="700" fill="#16483c" font-size="19" text-anchor="middle">1080</text>
+      <text x="190" y="289" text-anchor="middle" font-size="32" font-weight="700" fill="#ffc58a">1080 mm</text>
+    </g>
+  </g>
+</svg>
